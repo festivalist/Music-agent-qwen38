@@ -1,0 +1,81 @@
+# musik / beets configuration template.
+# Copy to config.yaml and adjust. config.yaml is gitignored - never commit tokens.
+
+directory: F:\Musik
+library: F:\Musik\beets-library.db
+
+plugins:
+    - musicbrainz
+    - discogs
+#    - deezer
+    - lastgenre
+    - chroma
+    - fromfilename
+    - duplicates
+    - fetchart
+    - inline
+
+item_fields:
+    multidisc: 1 if disctotal > 1 else 0
+
+discogs:
+    # Your Discogs access token (32-char hex string).
+    # Get one at https://www.discogs.com/settings/apps -> "Generate New Access Token".
+    # Can also be provided via the DISCOGS_TOKEN environment variable (takes precedence).
+    token: PASTE_DISCOGS_TOKEN_HERE
+    append_style_genre: yes
+    search_limit: 10
+
+deezer:
+    search_limit: 10
+
+lastgenre:
+    auto: yes
+    source: album
+    count: 3
+    prefer_specific: yes
+    canonical: yes
+    force: no
+
+art_filename: cover
+
+fetchart:
+    auto: yes
+    cautious: no
+    sources:
+        - filesystem
+        - coverart
+        - itunes
+        - amazon
+        - albumart
+    minwidth: 500
+    maxwidth: 1500
+    enforce_ratio: yes
+
+import:
+    copy: no
+    write: yes
+    move: yes
+
+paths:
+    default: $albumartist\$original_year - $album%aunique{}\%if{$multidisc,$disc-}$track $title
+    singleton: Singles\$artist\$year - $title
+    comp: Compilations\$original_year - $album\%if{$multidisc,$disc-}$track $title
+
+# ---------------------------------------------------------------------------
+# musik application settings (ignored by beets)
+# ---------------------------------------------------------------------------
+musik:
+    # Where displaced files go. Subfolders are created per reason, e.g.
+    #   F:\Musik\_trash\better-bitrate\...
+    # A manifest.csv is written inside for auditing and restore.
+    trash_dir: F:\Musik\_trash
+
+    # Optional LLM assist (OpenAI-compatible chat API). Off by default;
+    # also toggleable per run with the --llm flag.
+    llm:
+        enabled: false
+        base_url: https://api.deepseek.com/v1
+        model: deepseek-chat
+        # Name of the environment variable holding the API key.
+        api_key_env: MUSIK_LLM_API_KEY

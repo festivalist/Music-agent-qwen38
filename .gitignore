@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environment
+.venv/
+
+# Local config & secrets (never commit tokens)
+config.yaml
+discogs_token.json
+
+# App runtime data
+.musik/
+*.lock
+
+# Tests
+.pytest_cache/
+.pytest-tmp/
+tests/tmp*/
+pytest-cache-files-*/
+
+# Local tool caches & debug probes (ACL-locked probe dirs may not be deletable)
+.uv-cache/
+probe-*/
+
+# Local session debug dumps (may contain secrets - never commit)
+_analysis_*.txt
